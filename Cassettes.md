@@ -13,4 +13,4 @@ Cassettes can be configured with a few options:
 * `:record`: Specifies a [[record mode|Record Modes]] for this cassette.
 * `:erb`: Used for [[dynamic cassettes]].
 * `:match_requests_on`: An array of [[request attributes to match on | Request Matching]].
-* `:re_record_interval`: Controls automatic re-recording of the cassette (see below for more details).
+* `:re_record_interval`: Controls [[automatic re-recording]] of the cassette.
