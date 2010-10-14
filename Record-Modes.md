@@ -1,5 +1,3 @@
-## Record modes
-
 VCR supports 3 record modes.  You can set a default record mode in your configuration (see below) 
 and a per-cassette record mode when inserting a cassette.  The record modes are:
 
