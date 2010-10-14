@@ -1,5 +1,3 @@
-## Cassettes
-
 Cassettes are the medium to which VCR records HTTP interactions, and the medium from which it replays them.
 While a cassette is in use, new HTTP requests (or "new episodes", as VCR calls them) either get
 recorded, or an error will be raised, depending on the cassette's `:record` mode (see below).  When you use
