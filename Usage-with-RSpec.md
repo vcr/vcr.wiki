@@ -24,7 +24,7 @@ If you're using RSpec, you can use a special macro provided by VCR:
 
 To use this, you need to configure RSpec to make `use_vcr_cassette` available as a macro.
 
-RSpec 1:
+For RSpec 1:
 
 
 ```ruby
@@ -35,9 +35,7 @@ RSpec 1:
   end
 ```
 
-* * *
-
-RSpec 2:
+For RSpec 2:
 
 ```ruby
   require 'vcr'
