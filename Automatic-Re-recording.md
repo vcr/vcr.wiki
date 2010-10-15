@@ -1,4 +1,4 @@
-Over time, your cassettes may get out-of-date.  APIs change and sites you scrape get updated.  VCR provides
+Over time, your [[cassettes]] may get out-of-date.  APIs change and sites you scrape get updated.  VCR provides
 a facility to automatically re-record your cassettes.  You enable re-recording using the
 `:re_record_interval` option:
 
