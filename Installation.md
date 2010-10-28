@@ -2,7 +2,7 @@
   gem install vcr
 ```
 
-You'll also need either [FakeWeb](http://github.com/chrisk/fakeweb) or [WebMock](http://github.com/bblimke/webmock):
+You'll also need either [[FakeWeb or WebMock | FakeWeb or WebMock? ]]:
 
 ```console
   gem install fakeweb
