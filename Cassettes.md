@@ -46,7 +46,7 @@ The first argument specifies the cassette name, and determines the file name on 
 While a cassette is in use, new HTTP requests (or "new episodes", as VCR calls them) either get
 recorded, or an error will be raised, depending on the cassette's [[record mode | Record Modes]].  When you use
 a cassette that contains previously recorded HTTP interactions, it registers them with the http stubbing
-library of your choice (i.e. FakeWeb or WebMock) so that HTTP requests get the recorded response.
+library of your choice (i.e. [[FakeWeb or WebMock | FakeWeb or WebMock?]]) so that HTTP requests get the recorded response.
 
 Each cassette acts a bit like a sandbox: it has an effect on HTTP requests during the current test while it
 is inserted, but has no effect on the rest of your test suite.
