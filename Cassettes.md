@@ -41,7 +41,7 @@ VCR.use_cassette('my_cassette', :cassette => :options) do
 end
 ```
 
-The first argument specifies the cassette name, and determines the file name on disk.  The last, optional argument is a hash of cassette options (described below).
+The first argument specifies the cassette name, and maps directly to the cassette's file name on disk.  The last, optional argument is a hash of cassette options (described below).
 
 While a cassette is in use, new HTTP requests (or "new episodes", as VCR calls them) either get
 recorded, or an error will be raised, depending on the cassette's [[record mode | Record Modes]].  When you use
