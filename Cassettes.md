@@ -20,8 +20,8 @@ Between test runs, cassettes are stored on disk as YAML files in the [[configure
       content-type: 
       - text/html; charset=UTF-8
       content-length: 
-      - "596"
-    body: "{\"value\":17}"
+      - "16"
+    body: <some>xml</some>
     http_version: "1.1"
 ```
 
