@@ -1,4 +1,4 @@
-First, configure VCR as I have above.  I like setting the default record mode to `:none` 
+First, [[configure | Configuration]] VCR.  I like setting the default [[record mode | Record modes]] to `:none` 
 so that no new HTTP requests are made without me explicitly allowing it, but if you may prefer to
 set it to `:new_episodes`.
 
@@ -11,11 +11,13 @@ request to a cassette from a different test, you can simply re-use the cassette.
 shown above.  You may also want to refactor this into a helper method that sets up the VCR cassette and does whatever
 makes the HTTP request:
 
-    def set_user_address(user, address, city, state)
-      VCR.use_cassette("geocoding/#{address}, #{city}, #{state}", :record => :new_episodes) do
-        user.address.update_attributes!(:address => address, :city => city, :state => state)
-      end
-    end
+```ruby
+def set_user_address(user, address, city, state)
+  VCR.use_cassette("geocoding/#{address}, #{city}, #{state}", :record => :new_episodes) do
+    user.address.update_attributes!(:address => address, :city => city, :state => state)
+  end
+end
+```
 
 In this case, I've used a dynamic cassette name based on the address being geocoded.  That way, each separate address
 gets a different cassette, and tests that set the same user address will reuse the same cassette.  I've also set
