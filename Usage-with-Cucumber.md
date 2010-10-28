@@ -5,15 +5,19 @@ and you don't want to modify these.  VCR provides cucumber tagging support to he
 
 First, tag your scenario with something descriptive:
 
-    @facebook_http_request
-    Scenario: Sign up with facebook connect
+```cucumber
+@facebook_http_request
+Scenario: Sign up with facebook connect
+```
 
 Then let VCR know about this tag, in `features/support/vcr.rb` (or some similar support file):
 
-    VCR.cucumber_tags do |t|
-      t.tags '@facebook_http_request', '@twitter_status_update', :record => :none
-      t.tags '@another_scenario_tag'
-    end
+```ruby
+VCR.cucumber_tags do |t|
+  t.tags '@facebook_http_request', '@twitter_status_update', :record => :none
+  t.tags '@another_scenario_tag'
+end
+```
 
 For each of the tags you specify in your `cucumber_tags` block, VCR will set up an appropriate
 [After hook](http://wiki.github.com/aslakhellesoy/cucumber/hooks) to use a [[cassette|Cassettes]]
