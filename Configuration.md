@@ -18,7 +18,7 @@ configuration options:
   `#{Rails.root}/test/fixtures`.  Rails will assume your cassette YAML files are ActiveRecord fixtures and raise an
   error when the content doesn't conform to its expectations.
 * `http_stubbing_library`: Which http stubbing library to use.  Currently `:fakeweb` and `:webmock` are supported.
-  VCR will automatically configure FakeWeb/WebMock for you; you do not need to reference either one at all.  In fact, this is one of the benefits of VCR: it makes it easy to switch to a different HTTP stubbing library by extracting away the interface.
+  VCR will automatically configure FakeWeb/WebMock for you; you do not need to reference either one at all.  In fact, this is one of the benefits of VCR: it makes it easy to switch to a different HTTP stubbing library by abstracting away the interface.
 * `ignore_localhost`: Defaults to false.  This is particularly useful for using VCR with [[Capybara | Usage with Capybara]].  Setting it true does the following:
     * Localhost requests will proceed as normal.  The "Real HTTP connections are disabled" error will not occur.
     * Localhost requests will not be recorded.
