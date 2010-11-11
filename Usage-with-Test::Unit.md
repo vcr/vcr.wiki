@@ -14,7 +14,7 @@ require 'vcr'
 
 VCR.config do |c|
   c.cassette_library_dir = 'fixtures/vcr_cassettes'
-  c.http_stubbing_library = :fakeweb # or :webmock
+  c.stub_with :fakeweb # or :webmock
 end
 
 class VCRTest < Test::Unit::TestCase
