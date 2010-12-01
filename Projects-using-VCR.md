@@ -5,5 +5,12 @@
 * [Recurly Ruby Client](http://github.com/recurly/recurly-client-ruby)
 * [sucker](http://github.com/papercavalier/sucker)
 * [etsy4r](http://github.com/tcocca/etsy4r/tree/apiv2)
+* [adapt](https://github.com/tylerhunt/adapt)
+* [googlebook](https://github.com/papercavalier/googlebook)
+* [lettr](https://github.com/digineo/lettr)
+* [monster_mash](https://github.com/dbalatero/monster_mash)
+* [peddler](https://github.com/papercavalier/peddler)
+* [rubineti](https://github.com/retr0h/rubineti)
+* [viddlereo](https://github.com/dpickett/viddlereo)
 
 Are you using VCR for a project?  Please add it to this list!
