@@ -1,13 +1,15 @@
 * [adapt](https://github.com/tylerhunt/adapt)
-* [etsy4r](http://github.com/tcocca/etsy4r/tree/apiv2)
+* [backtype](https://github.com/abuiles/backtype)
 * [exacto_subscriber](http://github.com/dpickett/exacto_subscriber)
 * [geocerts](https://github.com/GeoCerts/geocerts)
 * [googlebook](https://github.com/papercavalier/googlebook)
 * [icontrol](https://github.com/magec/icontrol)
+* [kalipso](https://github.com/paulca/kalipso/)
 * [lettr](https://github.com/digineo/lettr)
 * [monster_mash](https://github.com/dbalatero/monster_mash)
 * [occi](https://github.com/retr0h/occi)
 * [peddler](https://github.com/papercavalier/peddler)
+* [rack-s3](https://github.com/lmarburger/rack-s3)
 * [Recurly Ruby Client](http://github.com/recurly/recurly-client-ruby)
 * [rubineti](https://github.com/retr0h/rubineti)
 * [simplenote](http://github.com/simonjefford/simplenote)
@@ -17,5 +19,6 @@
 * [vaulted_billing](http://github.com/envylabs/vaulted_billing)
 * [viddlereo](https://github.com/dpickett/viddlereo)
 * [video_info](https://github.com/thibaudgg/video_info)
+* [zferral](https://github.com/grasshopperlabs/zferral)
 
 Are you using VCR for a project?  Please add it to this list!
