@@ -15,6 +15,7 @@
 * [simplenote](http://github.com/simonjefford/simplenote)
 * [sports_direct](https://github.com/tylerhunt/sports_direct)
 * [sucker](http://github.com/papercavalier/sucker)
+* [Superhug](http://www.superhug.com/)
 * [transparency-data](http://github.com/pengwynn/transparency-data)
 * [vaulted_billing](http://github.com/envylabs/vaulted_billing)
 * [viddlereo](https://github.com/dpickett/viddlereo)
