@@ -18,6 +18,7 @@
 * [sucker](http://github.com/papercavalier/sucker)
 * [Superhug](http://www.superhug.com/)
 * [transparency-data](http://github.com/pengwynn/transparency-data)
+* [Tumblr gem](https://github.com/mwunsch/tumblr)
 * [vaulted_billing](http://github.com/envylabs/vaulted_billing)
 * [viddlereo](https://github.com/dpickett/viddlereo)
 * [video_info](https://github.com/thibaudgg/video_info)
