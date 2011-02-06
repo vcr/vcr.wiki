@@ -8,6 +8,7 @@
 * [lettr](https://github.com/digineo/lettr)
 * [monster_mash](https://github.com/dbalatero/monster_mash)
 * [occi](https://github.com/retr0h/occi)
+* [Open Government](https://github.com/opengovernment/opengovernment)
 * [peddler](https://github.com/papercavalier/peddler)
 * [rack-s3](https://github.com/lmarburger/rack-s3)
 * [Recurly Ruby Client](http://github.com/recurly/recurly-client-ruby)
