@@ -23,5 +23,7 @@
 * [viddlereo](https://github.com/dpickett/viddlereo)
 * [video_info](https://github.com/thibaudgg/video_info)
 * [zferral](https://github.com/grasshopperlabs/zferral)
+* [itunes](https://github.com/dewski/itunes)
+* [itunes-charts](https://github.com/spagalloco/itunes-charts)
 
 Are you using VCR for a project?  Please add it to this list!
