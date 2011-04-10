@@ -44,3 +44,5 @@ When ActiveResource serializes models into XML or JSON, the order in which the a
     end
   end
 ```
+
+For more information about VCR's hooks check [[http://relishapp.com/myronmarston/vcr/v/1-8-0/dir/configuration/hooks]]
