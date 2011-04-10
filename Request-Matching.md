@@ -28,3 +28,19 @@ If you want to match on another attribute, just add it to the array:
 ```
 Note that FakeWeb cannot match on `:body` or `:headers`.  In general, it is recommended that you configure
 your cassettes to match on the most specific set of attributes that is deterministic.
+
+### Matching XML or JSON Requests by Body
+When ActiveResource serializes models into XML or JSON, the order in which the attributes appear in the resulting document is not deterministic. This may result in false mismatches of request bodies. To prevent this problem from occurring, you can use a `before_playback` hook in your VCR configuration file to modify the body object used to stub HTTP requests. VCR by default will represent the body using a string. You can parse that string into a hash, which WebMock can correctly use to match XML and JSON bodies. This is an example of how to configure the `before_playback` hook:
+
+```ruby
+  VCR.config do |c|
+    c.cassette_library_dir     = 'features/support/cassettes'
+    c.stub_with                :webmock
+    c.before_playback do |i|
+      unless i.request.body.nil?
+        hash = Hash.from_xml(i.request.body)
+        i.request.body = hash
+      end
+    end
+  end
+```
