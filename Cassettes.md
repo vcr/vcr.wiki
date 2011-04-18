@@ -28,7 +28,7 @@ Between test runs, cassettes are stored on disk as YAML files in the [[configure
 To use a cassette, simply insert it into VCR, and eject it at some later point:
 
 ```ruby
-VCR.insert_cassette('my_cassette', :cassette => :options)
+VCR.insert_cassette('my_cassette', options)
 # ... make an HTTP request
 VCR.eject_cassette # you _must_ eject every cassette.
 ```
@@ -36,7 +36,7 @@ VCR.eject_cassette # you _must_ eject every cassette.
 In most cases, you can simply use the block form, which takes care of ejecting the cassette for you:
 
 ```ruby
-VCR.use_cassette('my_cassette', :cassette => :options) do
+VCR.use_cassette('my_cassette', options) do
   # ... make an HTTP request
 end
 ```
