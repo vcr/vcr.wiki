@@ -38,6 +38,6 @@ It's possible to easily integrate VCR with MiniTest dynamically. This technique 
 
 This will dynamically produce two cassettes, `test_0001_makes_first_http_request` and `test_0002_makes_some_more_http_requests` respectively. The HTTP requests that are made in the `before` and `after` block will also be included within these cassettes. Only tests that actually make HTTP requests will produce a cassette file with this solution. 
 
-Since MiniTest will run tests in a random order, tests which would have otherwise been unaffected by order may now produce false failures due to VCR. This technique is especially useful if this is the case with your tests since each test will have it's own isolated cassette to work with.
+Since MiniTest will run tests in a random order, tests which would have otherwise been unaffected by order may now produce false failures due to VCR. This technique is especially useful if this is the case with your code since each test will have it's own isolated cassette.
 
-While, this solution is somewhat verbose in the amount of cassettes that are generated, it's simplicity and ease may be a worthwhile trade off.
+This solution may be somewhat verbose in the amount of cassettes that are generated, but it's simplicity and ease may be a worthwhile trade off!
