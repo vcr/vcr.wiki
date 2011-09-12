@@ -6,6 +6,7 @@ VCR usage is pretty straightforward, but there are a couple basic concepts it he
 * [[ Shoulda | Usage With Shoulda ]]
 * [[ RSpec | Usage With RSpec ]]
 * [[ Cucumber | Usage With Cucumber ]]
+* [[ MiniTest | Usage with MiniTest ]]
 
 <br />
 [[ Page Index | _pages ]]
