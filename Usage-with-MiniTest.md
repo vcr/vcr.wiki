@@ -19,11 +19,13 @@ It's possible to easily integrate VCR with MiniTest dynamically. This technique 
     describe 'SomethingElse' do
       before do
         VCR.insert_cassette __name__
+
         # make HTTP request in before
       end
 
       after do
         # make HTTP request in after
+
         VCR.eject_cassette
       end
 
