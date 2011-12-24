@@ -1,4 +1,4 @@
-Usage with [MiniTest](https://github.com/seattlerb/minitest) is very similar to using VCR with [[Shoulda | Usage-with-Shoulda]]. You can insert and eject individual cassettes within `before` and `after` calls. 
+To use VCR with with [MiniTest](https://github.com/seattlerb/minitest), you can insert and eject individual cassettes within `before` and `after` calls. 
 
     describe 'Something' do
       before do
