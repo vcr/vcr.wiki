@@ -1,3 +1,5 @@
+**Note**: this is only necessary on VCR 1.x.  With VCR 2, you can use the new [around\_http\_request](https://www.relishapp.com/myronmarston/vcr/docs/hooks/around-http-request-hook) to get the same behavior, without needing to monkey patch anything.
+
 If you would like to record every request that is made without needing wrapping each request in a VCR cassette you will most probably have to monkey patch the HTTP library you are using within your application.
 
 Here is an example Ruby on Rails patch that can be used with Typhoeus to record each request.
