@@ -6,7 +6,7 @@ RSpec.configure do |config|
   config.around(:each) do |example|
     name = example.metadata[:full_description].split(/\s+/, 2).join("/").underscore.gsub(/[^\w\/]+/, "_")
     options = example.metadata[:vcr] || {} # this allows you to overload vcr configs
-    VCR.use_cassette(name, options) {example.call}
+    VCR.use_cassette(name, options, &example)
   end
 end 
 ```
