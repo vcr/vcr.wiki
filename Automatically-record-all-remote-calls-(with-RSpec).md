@@ -1,14 +1,13 @@
 To "magically" add VCR to all your remote calls, you can add the following code to your spec configuration:
-`
-  RSpec.configure do |config|
-    # Add VCR to all tests
-    config.around(:each) do |example|
-      name = example.metadata[:full_description].split(/\s+/, 2).join("/").underscore.gsub(/[^\w\/]+/, "_")
-      options = example.metadata.except(:example_group) # you can chanc
-      VCR.use_cassette(name, options) {example.call}
-    end
-  end
-` 
+
+    RSpec.configure do |config|
+      # Add VCR to all tests
+      config.around(:each) do |example|
+        name = example.metadata[:full_description].split(/\s+/, 2).join("/").underscore.gsub(/[^\w\/]+/, "_")
+        options = example.metadata.except(:example_group) # you can chanc
+        VCR.use_cassette(name, options) {example.call}
+      end
+    end 
 
 This approach only VCR creates cassettes to the tests with remote calls and you wont have to manually create cassettes but this approach have the following drawbacks:
 
