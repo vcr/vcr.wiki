@@ -4,7 +4,7 @@ To "magically" add VCR to all your remote calls, you can add the following code 
       # Add VCR to all tests
       config.around(:each) do |example|
         name = example.metadata[:full_description].split(/\s+/, 2).join("/").underscore.gsub(/[^\w\/]+/, "_")
-        options = example.metadata.except(:example_group) # you can chanc
+        options = example.metadata.except(:example_group) # this allows to overload vcr configs
         VCR.use_cassette(name, options) {example.call}
       end
     end 
