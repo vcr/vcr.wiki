@@ -15,3 +15,23 @@ This is useful if you use a HTTP library that accepts a Hash of body-elements, w
         (body1 - body2).empty?
       end
     end
+
+# URI ignoring query parameter ordering
+
+Sometimes the order of your URI query does not matter. If for some reason your specs keep failing and everything is the same except the order of the query params then use this.
+
+```ruby
+require 'cgi'
+
+VCR.configure do |c|
+  c.register_request_matcher :ignore_query_param_ordering do |r1, r2|
+    uri1 = URI(r1.uri)
+    uri2 = URI(r2.uri)
+
+    uri1.scheme == uri2.scheme &&
+      uri1.host == uri2.host &&
+        uri1.path == uri2.path &&
+          CGI.parse(uri1) == CGI.parse(uri2)
+  end
+end
+```
