@@ -31,7 +31,7 @@ VCR.configure do |c|
     uri1.scheme == uri2.scheme &&
       uri1.host == uri2.host &&
         uri1.path == uri2.path &&
-          CGI.parse(uri1) == CGI.parse(uri2)
+          CGI.parse(uri1.query) == CGI.parse(uri2.query)
   end
 end
 ```
