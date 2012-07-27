@@ -22,7 +22,7 @@ Currently, VCR has some tooling that makes it possible to build your own proxy s
 3. Should this be part of the VCR gem or a separate gem?
 4. What HTTP server libraries should the proxy server use?  Just Rack/WeBrick? Thin? Something else?
 
-I'm not sure which way the proxy server could work.  It seems to me that in the test suite of a ruby project, a developer would probably want to launch the proxy server in a separate thread, and control the cassettes it externally (similar to how VCR is used now). In the context of a non-ruby project, it would probably be more convenient to launch the proxy server using an executable, and pass the executable the path to a ruby file that configures cassettes based on a callback that receives the HTTP request as an argument.
+I'm not sure which way the proxy server could work.  It seems to me that in the test suite of a ruby project, a developer would probably want to launch the proxy server in a separate thread, and control the cassettes it uses externally (similar to how VCR is used now). In the context of a non-ruby project, it would probably be more convenient to launch the proxy server in its own process using an executable, and pass the executable the path to a ruby file that configures cassettes based on a callback that receives the HTTP request as an argument.
 
 Is one way more desirable than the other?  Or is there a way to meet both needs?  Are there other use cases I'm not thinking of here?
 
