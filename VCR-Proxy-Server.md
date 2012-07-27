@@ -29,3 +29,5 @@ Is one way more desirable than the other?  Or is there a way to meet both needs?
 Please add your two cents below!
 
 <hr>
+
+Hmm. This sounds cool, but also sounds potentially complicated. One of the nice things about VCR is how danged simple it's implementation is, for what it does. If something is going wrong, it's relatively easy to debug, even if it is a bug in VCR or in VCR's integration with the HTTP libraries. The one unpleasant part, as you note, is the monkey patching, but even still. The proxy idea could do some really cool stuff (esp for other languages), but at the cost of a lot more moving parts. So I guess I'd vote for it being a separate gem, with VCR still being supported in it's present manner of working too (which certainly could be done with the proxy being an option in the present gem too, but a seperate gem creates that psychological and code base seperation to make it more likely to stay entirely de-coupled). --@jrochkind
