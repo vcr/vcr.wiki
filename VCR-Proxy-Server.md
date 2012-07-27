@@ -13,4 +13,19 @@ Currently, VCR has some tooling that makes it possible to build your own proxy s
 
 ## Open Questions / Discussion
 
-(More to come...I'm just saving this for now to back it up).
+1. How should the proxy server know what cassette to use?  There are two basic ways we could do it here:
+  1. **Internal** configuration -- when the proxy server receives a request it can select a cassette on the fly, based on some criteria or a callback or whatever.  This is similar to how you can use the [around_http_request hook](https://www.relishapp.com/myronmarston/vcr/v/2-2-4/docs/hooks/around-http-request-hook) to use a cassette for a particular HTTP request based on the HTTP request using a block callback.
+  2. **External** configuration -- this is the typical way VCR is used: in your test suite, external from the HTTP request itself, you insert a cassette, and any HTTP requests that are made while the cassette is inserted use it.
+2. What should the API to start the proxy server be?  Again, there's a couple possibilities here:
+  1. **An executable** -- The gem could ship with an executable that starts the the proxy server. It would presumably accept options for things like what port to run on, as well as the path to a configuration file (which would probably be a simple be a ruby file).
+  2. **A ruby class** -- Something like `VCR::ProxyServer.start(:port => 5000)`.
+3. Should this be part of the VCR gem or a separate gem?
+4. What HTTP server libraries should the proxy server use?  Just Rack/WeBrick? Thin? Something else?
+
+I'm not sure which way the proxy server could work.  It seems to me that in the test suite of a ruby project, a developer would probably want to launch the proxy server in a separate thread, and control the cassettes it externally (similar to how VCR is used now). In the context of a non-ruby project, it would probably be more convenient to launch the proxy server using an executable, and pass the executable the path to a ruby file that configures cassettes based on a callback that receives the HTTP request as an argument.
+
+Is one way more desirable than the other?  Or is there a way to meet both needs?  Are there other use cases I'm not thinking of here?
+
+Please add your two cents below!
+
+<hr>
