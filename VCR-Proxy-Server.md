@@ -28,8 +28,20 @@ Is one way more desirable than the other?  Or is there a way to meet both needs?
 
 Please add your two cents below!
 
-<hr>
+- - -
+
+@jrochkind
 
 * Hmm. This sounds cool, but also sounds potentially complicated. One of the nice things about VCR is how danged simple it's implementation is, for what it does. If something is going wrong, it's relatively easy to debug, even if it is a bug in VCR or in VCR's integration with the HTTP libraries. The one unpleasant part, as you note, is the monkey patching, but even still. The proxy idea could do some really cool stuff (esp for other languages), but at the cost of a lot more moving parts.
  * In the context of a ruby app, where VCR's monkey patching works properly (both big assumptions), the proxy method seems like it would take a lot of work to be as _easy_ to set up and use and current VCR.  Having to manually start a seperate proxy process and/or do VCR configuration and casette control somewhere _other_ than your inline testing code -- would def not be as good an experience as present. Part of why people want "something like VCR for other languages" is because of how darn easy to use and rock solid VCR is -- you just learn a couple API calls, add em to your test code, and everything JUST WORKS, it's awesome. So I would def vote for 'auto launch in a seperate thread without me even knowing it happened, plus cassette control similar to now inline with tests' continuing to be a possibility at least in ruby. But really I'm not sure I'd use the proxy method at all unless I had to (the old way of monkeypatch and/or hook into HTTP clients no longer being supported, which would make me sad). 
- *  So I guess I'd vote for it being a separate gem, with VCR still being supported in it's present manner of working too (which certainly could be done with the proxy being an option in the present gem too, but a seperate gem creates that psychological and code base seperation to make it more likely to stay entirely de-coupled). --@jrochkind
+ *  So I guess I'd vote for it being a separate gem, with VCR still being supported in it's present manner of working too (which certainly could be done with the proxy being an option in the present gem too, but a seperate gem creates that psychological and code base seperation to make it more likely to stay entirely de-coupled).
+
+- - -
+
+<a name=mislav>@mislav</a>
+
+It would definitely be interesting to have a proxy server because of reasons outlined above. However here are some drawbacks I can think of:
+
+* starting/stopping the server: a separate thread in Ruby apps would not work for all HTTP adapters, namely Patron. So you'd have to use process management. But process management is a bit slower (wait times for web server to start up/shut down) and might not be portable to Windows (just guessing, after not having used Ruby on Windows for years). Our test suites would require additional wrapper scripts to handle this. I'm in favor of wrapper scripts in general, but they do add complexity to a workflow that was more straightforward in the way we use VCR now.
+
+* dynamic configuration/hooks: with VCR in Ruby we have access to all its configuration and can create hooks. If VCR was running in a separate process, we couldn't dynamically alter its configuration without some inter-process communication. Also, how would non-Ruby users write the hooks, which are for me the killer feature of VCR?
