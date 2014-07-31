@@ -14,11 +14,11 @@ To use VCR with with [MiniTest](https://github.com/seattlerb/minitest), you can 
       end
     end
     
-It's possible to easily integrate VCR with MiniTest dynamically. This technique will produce a cassette for each test that makes one more HTTP requests. The functionality is achieved by using the `__name__` instance method provided by `MiniTest::Unit::TestCase`.
+It's possible to easily integrate VCR with MiniTest dynamically. This technique will produce a cassette for each test that makes one more HTTP requests. The functionality is achieved by using the `name` method provided by `MiniTest::Test`.
 
     describe 'SomethingElse' do
       before do
-        VCR.insert_cassette __name__
+        VCR.insert_cassette name
 
         # make HTTP request in before
       end
