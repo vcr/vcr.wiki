@@ -7,8 +7,10 @@ It's a good idea to commit the cassettes because this way they can be reused by 
 `git pull --rebase origin master`
 
 # if there is some conflict on the cassettes, keep your local version
-`git checkout --ours spec/cassettes`
-`git add spec/cassettes`
+```
+git checkout --ours spec/cassettes
+git add spec/cassettes
+```
 
 # continue with the rebase
 `git rebase --continue`
