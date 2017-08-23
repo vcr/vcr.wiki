@@ -1,7 +1,7 @@
 Add `puts VCR.current_cassette.file` into your `it`, for example:
 
 ```ruby
-it 'returns 2`, :vcr do
+it 'returns 2', :vcr do
   # any code...
   puts VCR.current_cassette.file
   
