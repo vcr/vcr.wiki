@@ -15,7 +15,7 @@ RSpec.configure do |config|
 end 
 ```
 
-This approach only VCR creates cassettes to the tests with remote calls and you won't have to manually create cassettes but this approach have the following drawbacks:
+This approach only VCR creates cassettes to the tests with remote calls and you won't have to manually create cassettes but this approach has the following drawbacks:
 
 * This adds some extra processing (i.e. inserting the cassette before, and ejecting the cassette after) to each and every example. I don't think it's super slow, but it does add up.
 * This is very implicit.
