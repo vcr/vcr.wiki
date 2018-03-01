@@ -4,11 +4,21 @@ To "magically" add VCR to all your remote calls, you can add the following code 
 RSpec.configure do |config|
   # Add VCR to all tests
   config.around(:each) do |example|
-    options = example.metadata[:vcr] || {}
-    if options[:record] == :skip 
+    vcr_tag = example.metadata[:vcr]
+
+    if vcr_tag == false
       VCR.turned_off(&example)
     else
-      name = example.metadata[:full_description].split(/\s+/, 2).join('/').underscore.gsub(/\./,'/').gsub(/[^\w\/]+/, '_').gsub(/\/$/, '')
+      options = vcr_tag.is_a?(Hash) ? options : {}
+      path_data = [example.metadata[:description]]
+      parent = example.example_group
+      while parent != RSpec::ExampleGroups
+        path_data << parent.metadata[:description]
+        parent = parent.parent
+      end
+
+      name = path_data.map{|str| str.underscore.gsub(/\./,'').gsub(/[^\w\/]+/, '_').gsub(/\/$/, '')}.reverse.join("/")
+
       VCR.use_cassette(name, options, &example)
     end
   end
