@@ -9,7 +9,7 @@ RSpec.configure do |config|
     if vcr_tag == false
       VCR.turned_off(&example)
     else
-      options = vcr_tag.is_a?(Hash) ? options : {}
+      options = vcr_tag.is_a?(Hash) ? vcr_tag : {}
       path_data = [example.metadata[:description]]
       parent = example.example_group
       while parent != RSpec::ExampleGroups
