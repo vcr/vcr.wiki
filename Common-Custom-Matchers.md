@@ -10,9 +10,7 @@ This is useful if you use a HTTP library that accepts a Hash of body-elements, w
 
     VCR.configure do |c|
       c.register_request_matcher :body do |request1, request2|
-        body1 = request1.body.split('&')
-        body2 = request2.body.split('&')
-        (body1 - body2).empty?
+        request1.body.split('&').sort == request2.body.split('&').sort
       end
     end
 
