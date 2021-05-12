@@ -14,6 +14,8 @@ RSpec.configure do |config|
       parent = example.example_group
       while parent != RSpec::ExampleGroups
         path_data << parent.metadata[:description]
+        # Newer versions of rspec may require you to use module_parent instead
+        # parent = parent.module_parent
         parent = parent.parent
       end
 
