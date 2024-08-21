@@ -19,7 +19,7 @@ RSpec.configure do |config|
         parent = parent.parent
       end
 
-      name = path_data.map{|str| str.underscore.gsub(/\./,'').gsub(/[^[:word:]\-\/]+/, '_').chomp('/')}.reverse.join("/")
+      name = path_data.map{|str| str.underscore.delete('.').gsub(/[^[:word:]\-\/]+/, '_').chomp('/')}.reverse.join("/")
 
       VCR.use_cassette(name, options, &example)
     end
